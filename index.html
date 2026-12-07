@@ -73,7 +73,7 @@
 
     <section id="results" class="screen">
       <div class="hero" style="flex:0; padding-top:30px;padding-bottom:8px">
-        <div class="result-icon">🏆</div><h1 id="resultTitle">ROUND OVER</h1><p class="sub" id="resultMessage">Good attempt!</p>
+        <div class="result-icon">🏆✨</div><h1 id="resultTitle">ROUND OVER</h1><p class="sub" id="resultMessage">Good attempt!</p>
       </div>
       <div class="result-card">
         <div><div class="eyebrow">FINAL SCORE</div><strong id="finalScore">0</strong></div>
@@ -148,7 +148,7 @@ const SUPABASE_KEY = "sb_publishable_mHnscnYnnw0dJgJG552r-Q_eRUXUPt-";
     const result = await response.json();
 
     if (!response.ok || !result.success) {
-      status.textContent = "SERVER ERROR: " + (result.error || response.status);
+      status.textContent = "SERVER ERROR: " + (result.error || response.status) + (result.reason ? " — " + result.reason : "");
       return;
     }
 
