@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d19" />
+  <title>Target Tap</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080d19;--panel:#131d30;--panel2:#101a2b;--cyan:#12b8d5;--white:#f7f9fc;--muted:#9ca9bb;--red:#f04452}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#14233a 0,#080d19 48%);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;justify-content:center}
+    button{font:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .app{width:min(100%,520px);min-height:100vh;padding:calc(22px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+    .brand{font-weight:900;letter-spacing:1.7px;font-size:20px}.online{font-size:11px;color:#70e0a1;background:#123027;padding:6px 10px;border-radius:99px;letter-spacing:.8px}
+    .screen{display:none;flex:1;flex-direction:column}.screen.active{display:flex}
+    .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:10px 0 26px}
+    .target-logo{width:174px;height:174px;filter:drop-shadow(0 12px 30px #f0445230)}
+    h1{font-size:34px;line-height:1.08;margin:8px 0 0;letter-spacing:-1px}h2{font-size:25px;margin:8px 0 4px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.5;max-width:290px;margin:0}
+    .balance{background:var(--panel);border:1px solid #25344b;border-radius:16px;padding:16px;width:100%;margin:8px 0 16px;text-align:left}
+    .eyebrow{font-size:11px;color:var(--muted);letter-spacing:1px}.balance strong{display:block;font-size:27px;margin-top:4px}
+    .primary{width:100%;padding:16px;border-radius:14px;background:var(--cyan);color:#06121c;font-weight:900;letter-spacing:.5px;box-shadow:0 8px 24px #12b8d526}
+    .secondary{width:100%;padding:14px;border-radius:14px;background:#1a2940;color:#eaf2ff;font-weight:750;margin-top:10px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+    .stat{background:var(--panel);border:1px solid #202e43;border-radius:13px;padding:11px 7px;text-align:center}
+    .stat span{display:block;color:var(--muted);font-size:10px;letter-spacing:.8px;margin-bottom:5px}.stat strong{font-size:22px;font-variant-numeric:tabular-nums}
+    #lives{color:#ff6471;letter-spacing:2px;font-size:18px}
+    .arena{position:relative;flex:1;min-height:350px;max-height:570px;background:linear-gradient(145deg,#111d30,#0d1727);border:1px solid #22324a;border-radius:20px;overflow:hidden;touch-action:manipulation}
+    .arena:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+    .target{position:absolute;width:76px;height:76px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#f04452 0 13%,#fff 14% 31%,#f04452 32% 53%,#fff 54% 72%,#f04452 73%);box-shadow:0 0 24px #f0445260;touch-action:manipulation}
+    .hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 0}
+    .progress{height:6px;background:#26364c;border-radius:99px;overflow:hidden;margin-top:16px}.progress>div{height:100%;width:100%;background:var(--cyan);transition:width .15s linear}
+    .result-icon{font-size:48px;margin-bottom:6px}.result-card{background:var(--panel);border:1px solid #25344b;border-radius:16px;padding:17px;margin:18px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .result-card strong{display:block;font-size:27px;margin-top:4px}.note{font-size:12px;color:var(--muted);line-height:1.5;text-align:center;margin:14px 4px 0}
+    .footer{display:flex;justify-content:center;gap:22px;color:#8492a6;font-size:12px;padding-top:20px}
+    @media(min-height:800px){.arena{min-height:430px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header><div class="brand">TARGET TAP</div><div class="online">● READY</div></header>
+
+    <section id="home" class="screen active">
+      <div class="hero">
+        <svg class="target-logo" viewBox="0 0 180 180" aria-label="Target illustration">
+          <circle cx="90" cy="90" r="78" fill="#f04452"/><circle cx="90" cy="90" r="60" fill="#fff"/><circle cx="90" cy="90" r="42" fill="#f04452"/><circle cx="90" cy="90" r="24" fill="#fff"/><circle cx="90" cy="90" r="9" fill="#f04452"/>
+        </svg>
+        <h1>Test your aim.</h1><p class="sub">Hit the targets. Beat the timer. See how high you can score.</p>
+      </div>
+      <div class="balance"><div class="eyebrow">YOUR POINTS</div><strong>0 pts</strong></div>
+      <button class="primary" id="play">PLAY NOW</button>
+      <div class="footer"><span>How to play: 30 seconds · 3 lives</span></div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="stats">
+        <div class="stat"><span>TIME</span><strong id="time">00:30</strong></div>
+        <div class="stat"><span>SCORE</span><strong id="score">0</strong></div>
+        <div class="stat"><span>LIVES</span><strong id="lives">♥ ♥ ♥</strong></div>
+      </div>
+      <div class="arena" id="arena" aria-label="Tap the target area"></div>
+      <p class="hint">Tap each target before it disappears!</p>
+      <div class="progress"><div id="progress"></div></div>
+    </section>
+
+    <section id="results" class="screen">
+      <div class="hero" style="flex:0; padding-top:30px;padding-bottom:8px">
+        <div class="result-icon">🏆</div><h1 id="resultTitle">ROUND OVER</h1><p class="sub" id="resultMessage">Good attempt!</p>
+      </div>
+      <div class="result-card">
+        <div><div class="eyebrow">FINAL SCORE</div><strong id="finalScore">0</strong></div>
+        <div><div class="eyebrow">TARGETS HIT</div><strong id="hits">0</strong></div>
+      </div>
+      <button class="primary" id="again">PLAY AGAIN</button>
+      <button class="secondary" id="homeButton">BACK TO HOME</button>
+      <p class="note">Rewarded adverts and points will be connected in a later version. No points or cash rewards are issued by this prototype.</p>
+    </section>
+  </main>
+<script>
+(() => {
+  const screens = {home: document.getElementById('home'), game: document.getElementById('game'), results: document.getElementById('results')};
+  const $ = id => document.getElementById(id);
+  let score = 0, lives = 3, seconds = 30, hits = 0, timer = null, targetTimer = null, target = null, startedAt = 0, ended = false;
+  function show(name){Object.values(screens).forEach(s=>s.classList.remove('active'));screens[name].classList.add('active');}
+  function updateStats(){ $('time').textContent = `00:${String(seconds).padStart(2,'0')}`; $('score').textContent=score; $('lives').textContent='♥ '.repeat(lives).trim() || '—'; $('progress').style.width=(seconds/30*100)+'%'; }
+  function removeTarget(){ if(target){target.remove();target=null;} if(targetTimer){clearTimeout(targetTimer);targetTimer=null;} }
+  function spawnTarget(){
+    if(ended || lives<=0) return;
+    const arena=$('arena'); removeTarget();
+    const elapsed=30-seconds; const size=Math.max(34,76-Math.floor(elapsed/5)*6);
+    target=document.createElement('button'); target.className='target'; target.type='button'; target.setAttribute('aria-label','Tap target'); target.style.width=size+'px'; target.style.height=size+'px';
+    const pad=size/2+8; const x=pad+Math.random()*(arena.clientWidth-pad*2); const y=pad+Math.random()*(arena.clientHeight-pad*2);
+    target.style.left=x+'px'; target.style.top=y+'px';
+    target.addEventListener('click',e=>{e.stopPropagation(); if(ended || !target)return; score++;hits++;removeTarget();updateStats();spawnTarget();});
+    arena.appendChild(target);
+    targetTimer=setTimeout(()=>{if(ended || !target)return; removeTarget(); lives--; updateStats(); if(lives<=0) finish('lives'); else spawnTarget();},2000);
+  }
+  function start(){clearInterval(timer);removeTarget();score=0;lives=3;seconds=30;hits=0;ended=false;updateStats();$('arena').innerHTML='';show('game');startedAt=Date.now();spawnTarget();timer=setInterval(()=>{if(ended)return;seconds=Math.max(0,30-Math.floor((Date.now()-startedAt)/1000));updateStats();if(seconds<=0)finish('time');},100);}
+  function finish(reason){if(ended)return;ended=true;clearInterval(timer);removeTarget();$('finalScore').textContent=score;$('hits').textContent=hits;$('resultTitle').textContent=reason==='lives'?'OUT OF LIVES':'TIME UP';$('resultMessage').textContent=score>0?'Nice work. Want another round?':'Give it another try!';show('results');}
+  $('play').addEventListener('click',start);$('again').addEventListener('click',start);$('homeButton').addEventListener('click',()=>{clearInterval(timer);removeTarget();show('home');});
+})();
+</script>
+</body>
+</html>
