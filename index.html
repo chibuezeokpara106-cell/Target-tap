@@ -111,6 +111,10 @@ const supabase = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+  supabase.from('players').select('*').limit(1)
+  .then(({ data, error }) => {
+    console.log(error ? error.message : "SUPABASE CONNECTED");
+  });
 </script>
 </body>
 </html>
