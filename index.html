@@ -113,7 +113,7 @@ const supabase = window.supabase.createClient(
 );
   supabase.from('players').select('*').limit(1)
   .then(({ data, error }) => {
-    console.log(error ? error.message : "SUPABASE CONNECTED");
+    alert(error ? "SUPABASE ERROR: " + error.message : "SUPABASE CONNECTED!");
   });
 </script>
 </body>
