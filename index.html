@@ -102,32 +102,8 @@
 })();
 </script>
 <<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
-window.addEventListener("load", function() {
-  document.body.insertAdjacentHTML(
-    "beforeend",
-    "<h3 style='color:lime'>JAVASCRIPT IS RUNNING</h3>"
-  );
 
-  if (!window.supabase) {
-    alert("SUPABASE LIBRARY NOT LOADED");
-    return;
-  }
-
-  const SUPABASE_URL = "https://bmuepsbxhwsbgzldgowh.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_mHnscnYnnw0dJgJG552r-Q_eRUXUPt-";
-
-  const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
-
-  supabase.from('players').select('*').limit(1)
-    .then(({ data, error }) => {
-      alert(error ? "SUPABASE ERROR: " + error.message : "SUPABASE CONNECTED!");
-    });
-});
 </script>
 </body>
 </html>
