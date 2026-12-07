@@ -104,7 +104,10 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-  alert("TARGET TAP SCRIPT LOADED");
+  document.body.insertAdjacentHTML(
+  "beforeend",
+  "<h3 style='color:lime'>JAVASCRIPT IS RUNNING</h3>"
+);
   
 const SUPABASE_URL = "https://bmuepsbxhwsbgzldgowh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_mHnscnYnnw0dJgJG552r-Q_eRUXUPt-";
